@@ -39,7 +39,7 @@ packages:
   snapshot: !include ../features/snapshot.yaml
   # The speaker and the microphones as on the Waveshare P4 86 panel, declared once for the boards wired the same way
   # (hardware/wavesharep4-audio.yaml): the codecs, the transport, the microphone settings and the amplifier.
-  # audio: !include ../hardware/wavesharep4-audio.yaml
+  #audio: !include ../hardware/wavesharep4-audio.yaml
   # The BOOT key, GPIO35, as the standby key: a press puts the screen in standby or wakes it.
   #standby_key: !include ../features/standby-key.yaml
 
@@ -84,6 +84,24 @@ esp32:
   # The ESP32-P4NRW32 module on this carrier: 16 MB NOR flash with 32 MB of in-package PSRAM. Some batches ship a
   # 32 MB flash module; such a board states 32MB here and keeps enable_idf_experimental_features for its update slots.
   flash_size: 16MB
+
+# The carrier's RJ45 is the P4's internal EMAC with an IP101GRI RMII PHY. The PHY has its own 50 MHz crystal, so the
+# P4 receives the reference clock on GPIO50. Ethernet is preferred when a cable is present; the C6 Wi-Fi remains
+# enabled as the fallback route (network.priority in the screen's shared configuration).
+ethernet:
+  type: IP101
+  mdc_pin: GPIO31
+  mdio_pin: GPIO52
+  power_pin: GPIO51
+  clk:
+    mode: CLK_EXT_IN
+    pin: GPIO50
+  phy_addr: 1
+
+network:
+  priority:
+    - ethernet
+    - wifi
 
 # The touch panel's interrupt and reset are not wired to the P4, so it is read by polling, without a reset pin. LVGL
 # turns the touch with the picture (LVGL_ROTATION): the panel reports its own pixels.
