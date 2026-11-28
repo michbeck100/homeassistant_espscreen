@@ -39,7 +39,7 @@ packages:
   snapshot: !include ../features/snapshot.yaml
   # The speaker and the microphones as on the Waveshare P4 86 panel, declared once for the boards wired the same way
   # (hardware/wavesharep4-audio.yaml): the codecs, the transport, the microphone settings and the amplifier.
-  audio: !include ../hardware/wavesharep4-audio.yaml
+  # audio: !include ../hardware/wavesharep4-audio.yaml
   # The BOOT key, GPIO35, as the standby key: a press puts the screen in standby or wakes it.
   #standby_key: !include ../features/standby-key.yaml
 
