@@ -22,19 +22,29 @@ class PanelI2CEnable : public Component, public i2c::I2CDevice {
   void add_delay(uint32_t ms) { this->steps_.push_back({0, 0, ms}); }
 
   void setup() override {
+    ESP_LOGI("panel_i2c_enable", "Starting panel power sequence (%u steps)", (unsigned) this->steps_.size());
+    unsigned index = 0;
     for (const auto &step : this->steps_) {
+      ++index;
       if (step.delay_ms != 0) {
         // Blocking on purpose: the panel must be ready before the next write, and before the display sets up.
+        ESP_LOGI("panel_i2c_enable", "Step %u/%u: waiting %u ms", index, (unsigned) this->steps_.size(),
+                 (unsigned) step.delay_ms);
         delay(step.delay_ms);
+        ESP_LOGI("panel_i2c_enable", "Step %u/%u: wait complete", index, (unsigned) this->steps_.size());
         continue;
       }
       const uint8_t payload[2] = {step.reg, step.value};
+      ESP_LOGI("panel_i2c_enable", "Step %u/%u: writing 0x%02X <- 0x%02X", index, (unsigned) this->steps_.size(),
+               step.reg, step.value);
       if (this->write(payload, sizeof(payload)) != i2c::ERROR_OK) {
         ESP_LOGE("panel_i2c_enable", "write %02X <- %02X failed", step.reg, step.value);
         this->mark_failed();
         return;
       }
+      ESP_LOGI("panel_i2c_enable", "Step %u/%u: write complete", index, (unsigned) this->steps_.size());
     }
+    ESP_LOGI("panel_i2c_enable", "Panel power sequence complete");
   }
 
   void dump_config() override {
