@@ -2,8 +2,8 @@
 # (JD9365) and GT911-compatible capacitive touch, on an ESP32-P4 with an ESP32-C6 for Wi-Fi.
 #
 # 1280x800 at 149 dpi, the standard look, a grid of 5 x 5 cells. The panel itself is 800x1280 (portrait); LVGL turns
-# the picture and the touch, as it does on the other 10.1-inch P4 boards. Pre-v3 silicon ("chip revision: v1.3" in the
-# boot log).
+# the picture and the touch, as it does on the other 10.1-inch P4 boards. The carrier has one ES8311 codec for both
+# speaker output and its onboard analogue microphone; there is no ES7210 on this board.
 #
 # This is the *two-piece* combination: a carrier board plus a 10.1-DSI-TOUCH-A panel on the MIPI-DSI FPC. It is NOT the
 # all-in-one ESP32-P4-WIFI6-Touch-LCD-10.1, which is packages/boards/waveshare101.yaml. The two differ in exactly the
@@ -37,9 +37,9 @@ packages:
   camera: !include ../features/camera.yaml
   self_test: !include ../features/self-test.yaml
   snapshot: !include ../features/snapshot.yaml
-  # The speaker and the microphones as on the Waveshare P4 86 panel, declared once for the boards wired the same way
-  # (hardware/wavesharep4-audio.yaml): the codecs, the transport, the microphone settings and the amplifier.
-  audio: !include ../hardware/wavesharep4-audio.yaml
+  # The DEV-KIT has one ES8311 for both speaker and microphone. Do not use
+  # wavesharep4-audio.yaml here: that package expects a second ES7210.
+  audio: !include ../hardware/guition-p4-audio.yaml
 
 substitutions:
   # The key of this board file; the firmware reports it so ESP Screens knows what board a screen is.
@@ -67,6 +67,10 @@ substitutions:
   SCREEN_MAX_TILES: "256"
   SCREEN_MAX_PAGES: "16"
   SCREEN_MAX_BAR_ITEMS: "12"                   # a wider top bar where the glass has the width for it
+
+  # ES8311 audio wiring on the carrier board.
+  AUDIO_DIN_PIN: GPIO11                         # codec ASDOUT, microphone data
+  AUDIO_AMPLIFIER_PIN: GPIO53                   # NS4150B enable, active high
 
 # ============================================================
 # No need to edit below this line.
