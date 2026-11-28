@@ -2,6 +2,8 @@
 
 - **Ethernet on the Waveshare P4 Dev-Kit.** The RJ45 connection is now preferred when available, with the onboard Wi-Fi
   kept as the fallback connection.
+- **Audio on the Waveshare P4 Dev-Kit uses its actual codec.** The board now uses the onboard ES8311 for both the
+  speaker and microphone instead of trying to initialize an ES7210 that is not present.
 
 ## 0.4.116 (firmware 0.73.0)
 
