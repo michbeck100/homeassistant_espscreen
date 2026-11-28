@@ -2,6 +2,8 @@
 
 - **Ethernet on the Waveshare P4 Dev-Kit.** The RJ45 connection is now preferred when available, with the onboard Wi-Fi
   kept as the fallback connection.
+- **Audio on the Waveshare P4 Dev-Kit uses its actual codec.** The board now uses the onboard ES8311 for both the
+  speaker and microphone instead of trying to initialize an ES7210 that is not present.
 
 ## 0.4.135 (firmware 0.83.0)
 - **Use a screen Tessera doesn't know yet.** In New screen, under **I have another screen**, you can now add a board someone else made ready: with a link, from a folder on your Home Assistant, or from a zip they sent you. Tessera shows who made it and what works, what doesn't and what nobody has tried, before you build anything. These boards are not tested by us, so only add one from someone you trust.
