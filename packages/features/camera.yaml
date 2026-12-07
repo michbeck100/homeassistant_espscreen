@@ -99,19 +99,16 @@ api:
 # the better part of a second. One picture full screen (also the cover and the library's covers), one in an alert's
 # frame, and one for the tiles' own pictures (a live camera, a cover, a favourite, a map); runtime_tiles.h decides when
 # they load and frees them when they close. Plain HTTP on the LAN, no certificates.
-# LVGL's image widget, which every picture is drawn with: made only in C++ (runtime_tiles.h, media_library.cpp), so
-# the YAML names no image and this flag enables it, as the core's flags do for the widgets it makes itself
-# (docs/PROFILES.md, "Widgets made only in C++"). Before firmware 0.49.0 a hidden image widget of the alert's
-# online_image did this.
+# LVGL's image widget, which every picture is drawn with: the `image` component in the shared core enables it even
+# though the widget itself is made only in C++ (runtime_tiles.h, media_library.cpp). Before firmware 0.49.0 a hidden
+# image widget of the alert's online_image did this.
 esphome:
-  platformio_options:
-    build_flags:
-      - -DLV_USE_IMAGE=1
-      # A live tile's name, drawn by LVGL once and laid over each live picture by the screen (a P4, live_view.h).
-      # Nothing calls it on the other boards, so the linker leaves it out there.
-      - -DLV_USE_SNAPSHOT=1
-      # And the download task itself (picture_fetch.cpp), built only where there are pictures to download.
-      - -DSCREEN_PICTURES=1
+  build_flags:
+    # A live tile's name, drawn by LVGL once and laid over each live picture by the screen (a P4, live_view.h).
+    # Nothing calls it on the other boards, so the linker leaves it out there.
+    - -DLV_USE_SNAPSHOT=1
+    # And the download task itself (picture_fetch.cpp), built only where there are pictures to download.
+    - -DSCREEN_PICTURES=1
 
 interval:
   # A finished download is handed to its card here, on the main loop, and so is what a live camera did (a P4,

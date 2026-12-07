@@ -71,3 +71,11 @@ This has to be decided before the app moves past 2026.11 and before owners on th
 - ESPHome: `esphome/components/lvgl/__init__.py` `generate_lv_conf_h()`, `esphome/core/config.py` (the deprecation of
   `platformio_options` `build_flags`)
 - GitHub #484
+
+## Solved
+
+The packages now require ESPHome 2026.9.1, move the LVGL flags to `esphome: build_flags`, and use the platform form of
+the `image` component. The redundant `LV_USE_IMAGE` flag is gone because the image component enables it. The obsolete
+`active_high` setting was removed from the ESP-Hosted board files as well. This removes the project-owned deprecation
+warnings on current ESPHome while keeping LVGL's generated configuration correct. Measured in the local configuration
+validation on 2026-12-07; a remote build still needs the branch revision containing this change.

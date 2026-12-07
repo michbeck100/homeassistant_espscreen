@@ -39,7 +39,6 @@ esp32_hosted:
   d1_pin: ${HOSTED_D1_PIN}
   d2_pin: ${HOSTED_D2_PIN}
   d3_pin: ${HOSTED_D3_PIN}
-  active_high: true
   sdio_frequency: ${HOSTED_SDIO_FREQUENCY}
 
 logger:
