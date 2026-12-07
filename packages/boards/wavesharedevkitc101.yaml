@@ -79,7 +79,7 @@ substitutions:
 esphome:
   # ESPHome's `model: WAVESHARE-P4-NANO-10.1` is what this board drives; it is present well before this version, and
   # 2026.9.0 is the version this board was built and tried on. A board file's min_version wins over the core's.
-  min_version: 2026.9.0
+  min_version: 2026.9.1
 
 esp32:
   # The ESP32-P4NRW32 module on this carrier: 16 MB NOR flash with 32 MB of in-package PSRAM. Some batches ship a

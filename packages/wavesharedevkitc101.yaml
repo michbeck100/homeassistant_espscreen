@@ -24,4 +24,4 @@ external_components:
       ref: ${GITHUB_REF}
       path: components
     refresh: 0s
-    components: [es7210_extended, panel_i2c_enable, esp_aec, mipi_dsi_v3, smart_display]
+    components: [panel_i2c_enable, esp_aec, smart_display]
