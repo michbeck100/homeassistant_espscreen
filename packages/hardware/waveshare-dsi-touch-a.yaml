@@ -39,3 +39,9 @@ output:
           uint8_t level = (uint8_t) lroundf(state * 255.0f);
           uint8_t data[2] = {0x96, level};
           id(touch_bus)->write(0x45, data, sizeof(data));
+
+# The panel's register already controls the backlight level directly. ESPHome's default gamma of 2.8 would turn 30 %
+# into roughly 3 % at the panel, making the useful middle of the brightness range look almost dark.
+light:
+  - id: !extend back_light
+    gamma_correct: 1.0
